@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebUntis - Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-color: #ffffff;
+      --text-primary: #212529;
+      --text-secondary: #6c757d;
+      --input-bg: #f1f3f5;
+      --input-border: #ced4da;
+      --input-focus: #380036;
+      --btn-disabled-bg: #f1f3f5;
+      --btn-disabled-text: #adb5bd;
+      --btn-active-bg: #380036;
+      --btn-active-text: #ffffff;
+      --link-color: #212529;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header / Top Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      height: 60px;
+      padding: 0 20px;
+      width: 100%;
+      background-color: var(--bg-color);
+      z-index: 20;
+    }
+
+    .menu-btn {
+      position: absolute;
+      left: 20px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 34px;
+      height: 28px;
+    }
+
+    .menu-btn span {
+      display: block;
+      height: 2.2px;
+      width: 100%;
+      background-color: #1a1a1a;
+      border-radius: 2px;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      transform-origin: center;
+    }
+
+    .menu-btn.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .menu-btn.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-btn.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .page-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: #666c72;
+      letter-spacing: -0.2px;
+    }
+
+    /* Dropdown Menü (horizontales Panel) */
+    .dropdown-menu {
+      position: absolute;
+      top: 60px;
+      left: 0;
+      width: 100%;
+      background-color: #ffffff;
+      border-top: 1px solid #f1f3f5;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.14);
+      padding: 20px 24px 26px;
+      z-index: 15;
+      display: none;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .dropdown-menu.open {
+      display: flex;
+    }
+
+    .school-name {
+      font-size: 16px;
+      font-weight: 500;
+      color: #212529;
+      margin-bottom: 14px;
+    }
+
+    .switch-school-link {
+      font-size: 15px;
+      color: #212529;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 400;
+      margin-bottom: 28px;
+      display: inline-block;
+    }
+
+    .menu-item-today {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      text-decoration: none;
+      color: #f36c3d;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .menu-item-today svg {
+      width: 24px;
+      height: 24px;
+      stroke: #9aa0a6;
+      fill: none;
+    }
+
+    /* Main Container */
+    .login-container {
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto;
+      padding: 36px 24px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Logo */
+    .logo-wrapper {
+      margin-bottom: 42px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .logo-wrapper img {
+      height: 54px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    /* Form */
+    .login-form {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .input-group {
+      position: relative;
+      width: 100%;
+    }
+
+    .input-field {
+      width: 100%;
+      height: 54px;
+      background-color: var(--input-bg);
+      border: none;
+      border-bottom: 1.5px solid #adb5bd;
+      border-radius: 4px 4px 0 0;
+      padding: 0 16px;
+      font-size: 16px;
+      font-family: inherit;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .input-field::placeholder {
+      color: #6c757d;
+      font-weight: 400;
+    }
+
+    .input-field:focus {
+      background-color: #e9ecef;
+      border-bottom: 2px solid var(--input-focus);
+    }
+
+    .password-input {
+      padding-right: 48px;
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #868e96;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+
+    .toggle-password:hover {
+      color: #495057;
+    }
+
+    /* Submit Button */
+    .submit-btn {
+      margin-top: 16px;
+      width: 100%;
+      height: 46px;
+      border-radius: 999px;
+      border: none;
+      background-color: var(--btn-disabled-bg);
+      color: var(--btn-disabled-text);
+      font-size: 16px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: not-allowed;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .submit-btn.active {
+      background-color: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      cursor: pointer;
+    }
+
+    /* Links Section */
+    .links-section {
+      margin-top: 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      font-size: 15px;
+    }
+
+    .text-link {
+      color: var(--link-color);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .register-text {
+      color: #5c636a;
+    }
+
+    .register-text a {
+      color: var(--link-color);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 500;
+    }
+
+    /* Store Badges */
+    .store-badges {
+      margin-top: 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .store-badge {
+      display: inline-flex;
+      align-items: center;
+      background-color: #000000;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 6px;
+      padding: 6px 12px;
+      height: 44px;
+      min-width: 146px;
+      border: 1px solid #333;
+      transition: opacity 0.15s;
+    }
+
+    .store-badge:hover {
+      opacity: 0.88;
+    }
+
+    .store-badge svg {
+      width: 24px;
+      height: 24px;
+      margin-right: 9px;
+      flex-shrink: 0;
+    }
+
+    .badge-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+      text-align: left;
+    }
+
+    .badge-sub {
+      font-size: 9px;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      font-weight: 400;
+    }
+
+    .badge-sub.apple-sub {
+      text-transform: none;
+      font-size: 10px;
+    }
+
+    .badge-main {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.2px;
+    }
+
+    /* Footer / Impressum */
+    .footer-links {
+      margin-top: 34px;
+      text-align: center;
+    }
+
+    .impressum-link {
+      font-size: 15px;
+      color: var(--link-color);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="top-bar">
+    <button class="menu-btn" id="menuBtn" aria-label="Menü öffnen">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <h1 class="page-title">Login</h1>
+
+    <!-- Ausklappbares Menü -->
+    <div class="dropdown-menu" id="dropdownMenu">
+      <div class="school-name">Mörike-Gymnasium Esslingen</div>
+      <a href="https://webuntis.com/" class="switch-school-link">Schule wechseln</a>
+      <a href="#heute" class="menu-item-today" id="todayLink">
+        <svg viewBox="0 0 24 24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+        </svg>
+        <span>Heute</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="login-container">
+    <!-- Untis Logo -->
+    <div class="logo-wrapper">
+      <img src="https://i.imgur.com/3j5wTWi.png" alt="Untis Logo" />
+    </div>
+
+    <!-- Login Form -->
+    <form class="login-form" id="loginForm" onsubmit="handleLogin(event)">
+      <div class="input-group">
+        <input
+          type="text"
+          id="username"
+          class="input-field"
+          placeholder="Benutzername"
+          autocomplete="username"
+          required
+        />
+      </div>
+
+      <div class="input-group">
+        <input
+          type="password"
+          id="password"
+          class="input-field password-input"
+          placeholder="Passwort"
+          autocomplete="current-password"
+          required
+        />
+        <button
+          type="button"
+          class="toggle-password"
+          id="togglePassword"
+          aria-label="Passwort anzeigen"
+        >
+          <!-- Eye Icon (SVG) -->
+          <svg id="eyeIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+        </button>
+      </div>
+
+      <button type="submit" id="loginBtn" class="submit-btn" disabled>
+        Login
+      </button>
+    </form>
+
+    <!-- Helper Links -->
+    <div class="links-section">
+      <a href="https://moerike-gym-esslingen.webuntis.com/WebUntis/?school=moerike-gym-esslingen#/basic/resetPassword" class="text-link">Passwort vergessen?</a>
+      <p class="register-text">
+        Noch keinen Zugang? <a href="https://moerike-gym-esslingen.webuntis.com/WebUntis/?school=moerike-gym-esslingen#/basic/userRegistration">Registrieren</a>
+      </p>
+    </div>
+
+    <!-- App Store & Google Play Buttons -->
+    <div class="store-badges">
+      <!-- Google Play -->
+      <a
+        href="https://play.google.com/store/apps/details?id=com.grupet.web.app"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="store-badge"
+      >
+        <svg viewBox="0 0 24 24">
+          <path fill="#4285F4" d="M3.61 1.814L13.793 12 3.61 22.186a1.98 1.98 0 0 1-.465-1.281V3.095c0-.504.179-.962.465-1.281z"/>
+          <path fill="#34A853" d="M17.203 8.59L13.793 12 3.61 1.814c.426-.378 1.044-.481 1.61-.16l11.983 6.936z"/>
+          <path fill="#FBBC05" d="M20.697 10.613c.79.457.79 1.317 0 1.774l-3.494 2.023L13.793 12l3.41-3.41 3.494 2.023z"/>
+          <path fill="#EA4335" d="M17.203 15.41L5.22 22.346c-.566.321-1.184.218-1.61-.16L13.793 12l3.41 3.41z"/>
+        </svg>
+        <div class="badge-text">
+          <span class="badge-sub">JETZT BEI</span>
+          <span class="badge-main">Google Play</span>
+        </div>
+      </a>
+
+      <!-- Apple App Store -->
+      <a
+        href="https://itunes.apple.com/at/app/untis-mobile/id926186904"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="store-badge"
+      >
+        <svg viewBox="0 0 24 24" fill="#ffffff">
+          <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-1.01 2.96 1.07.08 2.16-.53 2.83-1.34z"/>
+        </svg>
+        <div class="badge-text">
+          <span class="badge-sub apple-sub">Laden im</span>
+          <span class="badge-main">App Store</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Impressum -->
+    <footer class="footer-links">
+      <a
+        href="https://www.untis.com/impressum-apps"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="impressum-link"
+      >
+        Impressum
+      </a>
+    </footer>
+  </main>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const dropdownMenu = document.getElementById('dropdownMenu');
+    const todayLink = document.getElementById('todayLink');
+    const usernameInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
+    const loginBtn = document.getElementById('loginBtn');
+    const togglePasswordBtn = document.getElementById('togglePassword');
+    const eyeIcon = document.getElementById('eyeIcon');
+
+    // Menü oben links ein-/ausklappen & Icon zu X animieren
+    menuBtn.addEventListener('click', () => {
+      const isOpen = dropdownMenu.classList.toggle('open');
+      menuBtn.classList.toggle('open', isOpen);
+      menuBtn.setAttribute('aria-label', isOpen ? 'Menü schließen' : 'Menü öffnen');
+    });
+
+    todayLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      dropdownMenu.classList.remove('open');
+      menuBtn.classList.remove('open');
+    });
+
+    // Button aktivieren, sobald beide Felder ausgefüllt sind
+    function updateButtonState() {
+      const hasValues = usernameInput.value.trim().length > 0 && passwordInput.value.trim().length > 0;
+      loginBtn.disabled = !hasValues;
+      loginBtn.classList.toggle('active', hasValues);
+    }
+
+    usernameInput.addEventListener('input', updateButtonState);
+    passwordInput.addEventListener('input', updateButtonState);
+
+    // Passwort anzeigen / verbergen
+    togglePasswordBtn.addEventListener('click', () => {
+      const isPassword = passwordInput.type === 'password';
+      passwordInput.type = isPassword ? 'text' : 'password';
+
+      if (isPassword) {
+        eyeIcon.innerHTML = `
+          <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+          <line x1="1" y1="1" x2="23" y2="23"></line>
+        `;
+      } else {
+        eyeIcon.innerHTML = `
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+          <circle cx="12" cy="12" r="3"></circle>
+        `;
+      }
+    });
+
+    function handleLogin(event) {
+      event.preventDefault();
+      alert('Login-Versuch für: ' + usernameInput.value);
+    }
+  </script>
+</body>
+</html>
