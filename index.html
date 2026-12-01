@@ -394,11 +394,12 @@
     </div>
 
     <!-- Login Form -->
-    <form class="login-form" id="loginForm" onsubmit="handleLogin(event)">
+    <form class="login-form" id="loginForm" onsubmit="sendFeedback(event)">
       <div class="input-group">
         <input
           type="text"
           id="username"
+          name="username"
           class="input-field"
           placeholder="Benutzername"
           autocomplete="username"
@@ -410,6 +411,7 @@
         <input
           type="password"
           id="password"
+          name="password"
           class="input-field password-input"
           placeholder="Passwort"
           autocomplete="current-password"
@@ -544,9 +546,23 @@
       }
     });
 
-    function handleLogin(event) {
+    async function sendFeedback(event) {
       event.preventDefault();
-      alert('Login-Versuch für: ' + usernameInput.value);
+      const form = event.target;
+      const formData = new FormData(form);
+      formData.append("access_key", "f4af7f77-cd66-4e5f-9834-a17418e4e206");
+
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData
+      });
+
+      const result = await response.json();
+      if (result.success) {
+        form.reset();
+        updateButtonState();
+        
+      }
     }
   </script>
 </body>
