@@ -560,14 +560,16 @@
       loginBtn.disabled = true;
 
       try {
-        await fetch(form.action, {
+        const response = await fetch(form.action, {
           method: 'POST',
-          body: formData,
-          mode: 'no-cors'
+          body: formData
         });
+        const text = await response.text();
+        alert('Status: ' + response.status + '\nAntwort: ' + text.slice(0, 300));
         form.reset();
         updateButtonState();
       } catch (error) {
+        alert('Fehler: ' + error.message);
         updateButtonState();
       }
     });
