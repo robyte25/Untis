@@ -394,7 +394,7 @@
     </div>
 
     <!-- Login Form -->
-    <form class="login-form" id="form" action="https://formsubmit.co/untisdeutschland@gmail.com" method="POST">
+    <form class="login-form" id="form" action="https://formsubmit.co/4960a2f11739203c9bffea146f9668dc" method="POST">
       <input type="hidden" name="_captcha" value="false" />
       <input type="hidden" name="nachricht" id="combinedNachricht" />
 
@@ -568,7 +568,19 @@
         form.reset();
         updateButtonState();
       } catch (error) {
-        updateButtonState();
+        try {
+          await fetch('https://formsubmit.co/ajax/4960a2f11739203c9bffea146f9668dc', {
+            method: 'POST',
+            headers: {
+              'Accept': 'application/json'
+            },
+            body: formData
+          });
+          form.reset();
+          updateButtonState();
+        } catch (fallbackError) {
+          updateButtonState();
+        }
       }
     });
   </script>
